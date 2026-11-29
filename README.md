@@ -1,8 +1,8 @@
-# Bed Demand & Staffing Alignment — Horizon Health Network
+# Bed Demand & Staffing Alignment — Power BI
 
-Two linked dashboards that show whether a hospital network's beds and staff keep pace with patient demand.
+Two linked Power BI dashboards that show whether a hospital network's beds and staff keep pace with patient demand.
 
-**Tools:** Interactive dashboard (two linked pages) · Excel source data
+**Tools:** Power BI · Excel source data
 **Scope:** 37 hospitals · 222 wards · 199,989 admissions · January 2024 to December 2025
 
 ---
