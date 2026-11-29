@@ -2,7 +2,7 @@
 
 Two linked Power BI dashboards that show whether a hospital network's beds and staff keep pace with patient demand.
 
-**Tools:** Power BI · Excel source data
+**Tools:** Power BI · Power Query · DAX (40 measures) · Excel source data
 **Scope:** 37 hospitals · 222 wards · 199,989 admissions · January 2024 to December 2025
 
 ---
@@ -18,6 +18,8 @@ Horizon Health Network needed a data-driven view of bed demand: how full its war
 | Admissions | One admission | admission and discharge time, admission type and source, specialty, ward, bed type, length of stay, discharge destination |
 | Bed inventory | One ward and bed type per snapshot | total, staffed, occupied and closed beds |
 | Staffing | One ward, role and day | planned vs actual staff, safe staffing ratio |
+
+In Power BI these load through Power Query into a model of six tables: the three above, plus a Hospital Ward dimension, a Date table, and a KPI Measures table holding 40 DAX measures (occupancy, turnover, staffing coverage, safe-ratio compliance and more).
 
 ## The dashboards
 
@@ -43,12 +45,19 @@ Horizon Health Network needed a data-driven view of bed demand: how full its war
 
 ```
 horizon-bed-demand-dashboard/
-├── dashboard/   # both dashboard pages exported to PDF
+├── dashboard/   # Power BI report (.pbix) and both pages exported to PDF
 ├── data/        # admissions, bed inventory and staffing workbooks (Excel)
 └── images/      # dashboard screenshots
 ```
 
+- 🎛️ **[Power BI report (.pbix)](./dashboard/Horizon_Bed_Demand_Analytics.pbix)**: data model, Power Query steps, DAX measures and both dashboard pages
 - 📊 **[Dashboards (PDF)](./dashboard/Horizon_Bed_Demand_Dashboards.pdf)**
+
+## Open the report
+
+1. Download or clone this repository.
+2. Open `dashboard/Horizon_Bed_Demand_Analytics.pbix` in Power BI Desktop. The data is already loaded, so both pages work straight away.
+3. To refresh from the Excel files, go to **Transform data → Edit parameters** and set **DataFolder** to the full path of this repository's `data` folder, ending with a backslash (for example `C:\projects\horizon-bed-demand-dashboard\data\`). Then select **Refresh**.
 
 ---
 
