@@ -61,4 +61,4 @@ horizon-bed-demand-dashboard/
 
 ---
 
-<sub>Case study from the 10Alytics Health Tech Analytics program. Horizon Health Network is the case study's fictional client, and the data is synthetic. Dashboards and analysis are my own work. More projects: [audreytet.github.io](https://audreytet.github.io)</sub>
+<sub>Case study completed through Amdari project work. Horizon Health Network is the case study's fictional client, and the data is synthetic. Dashboards and analysis are my own work. More projects: [audreytet.github.io](https://audreytet.github.io)</sub>
