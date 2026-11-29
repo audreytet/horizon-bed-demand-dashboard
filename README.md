@@ -33,11 +33,28 @@ In Power BI these load through Power Query into a model of six tables: the three
 
 ## Key findings
 
-- **The network runs hot.** Staffed-bed occupancy averages 86.3% (83.8% of all physical beds), and 17.5% of ward-days run at 92% or more. General beds run fullest at 88.1% of staffed capacity.
-- **Demand is emergency-led.** Average daily admissions are 273.6, with the emergency department the largest source by far. Orthopaedics, Surgery, Neurology, Medicine and Cardiology each carry about 40,000 admissions.
-- **Staffing falls short of plan.** Actual staff average 2,596 a day against 3,010 planned (86.2% coverage), a shortfall of 454,521 staff-days. The safe staffing ratio is met on only 46.7% of ward-days.
-- **Nurses carry the biggest gap.** 1,403 nurses on shift a day against 1,533 planned; Maternity and Surgery miss safe ratios most often (about 53.5%). HDU has the weakest coverage (78.9%).
-- **Weekends are weakest.** Coverage drops from about 87% on weekdays to about 81% on Saturday and Sunday.
+- **Pressure is concentrated, not uniform.** Staffed-bed occupancy averages 86.3% (83.8% of all physical beds), but general wards run at 88–89%, and 25% of general-bed ward-days hit 92% or more. A handful of wards, such as Hospital 09 General Medicine, pass 92% on more than a third of days.
+- **Demand is steady.** About 274 admissions a day in every month, weekday and season, 75% of them emergencies. The problem is structural capacity, not winter surges.
+- **Staffing gaps are chronic.** Actual staff average 2,596 a day against 3,010 planned (86.2% coverage), a shortfall of 454,521 staff-days. The safe staffing ratio is met on only 46.7% of ward-role-days, at every level of occupancy.
+- **Senior medical cover is thinnest.** Consultants run at 71.8% of plan and registrars at 77.7%. Small HDUs sit at 70–74% coverage.
+- **Weekends are weakest.** Coverage drops from 87.3% on weekdays to 81.3% at weekends.
+
+## Recommendations
+
+| # | Recommendation | What to do | Evidence |
+|---|---|---|---|
+| 1 | Close the weekend staffing gap | Rebalance rosters so weekend coverage matches weekdays, starting with HDU and Maternity | Weekend coverage 81.3% vs 87.3% |
+| 2 | Strengthen senior medical cover | Pool consultant and registrar on-call rotas across neighbouring sites; review job plans and rota templates | Consultants 71.8%, registrars 77.7% of plan |
+| 3 | Re-baseline safe-staffing establishment | Reset planned establishment to the safe-ratio rules and track compliance weekly by ward on Dashboard 2 | Ratio missed on 53% of ward-role-days at every occupancy level |
+| 4 | Trigger action at 92% occupancy | Alert when a general ward crosses 92% and start discharge and bed-reallocation actions, beginning with Hospitals 09, 21, 27, 32 and 06 | 25% of general-bed ward-days at 92%+ |
+| 5 | Pool staff for small sites and HDUs | Create a shared network pool for critical-care and small-HDU staffing; review whether very small HDUs should merge | Small-HDU coverage 70–74% |
+| 6 | Close the data gaps | Add maternity admissions and elective-scheduling feeds, reconcile admissions with bed occupancy, and automate daily refresh | Admissions explain about 30% of occupied bed-days |
+
+## Limitations
+
+- The admissions extract accounts for only about 30% of occupied bed-days in the bed inventory, so admissions and occupancy are analysed side by side rather than reconciled.
+- No maternity admissions or elective-scheduling data were supplied.
+- Staffing is recorded as daily headcount, not by shift.
 
 ---
 
@@ -45,13 +62,17 @@ In Power BI these load through Power Query into a model of six tables: the three
 
 ```
 horizon-bed-demand-dashboard/
-├── dashboard/   # Power BI report (.pbix) and both pages exported to PDF
-├── data/        # admissions, bed inventory and staffing workbooks (Excel)
-└── images/      # dashboard screenshots
+├── dashboard/      # Power BI report (.pbix) and both pages exported to PDF
+├── presentation/   # 14-slide findings presentation (PDF, PPTX)
+├── docs/           # insights and recommendations report (Word)
+├── data/           # admissions, bed inventory and staffing workbooks (Excel)
+└── images/         # dashboard screenshots
 ```
 
+- 📊 **[Presentation (PDF)](./presentation/Horizon_Bed_Demand_Analytics_Presentation.pdf)**, also as [PPTX](./presentation/Horizon_Bed_Demand_Analytics_Presentation.pptx)
+- 📘 **[Insights and recommendations report (Word)](./docs/Horizon_Bed_Demand_Analytics_Insights_Report.docx)**: data validation and cleaning, star schema, KPI definitions, findings, recommendations, limitations and key DAX measures
 - 🎛️ **[Power BI report (.pbix)](./dashboard/Horizon_Bed_Demand_Analytics.pbix)**: data model, Power Query steps, DAX measures and both dashboard pages
-- 📊 **[Dashboards (PDF)](./dashboard/Horizon_Bed_Demand_Dashboards.pdf)**
+- 🖼️ **[Dashboards (PDF)](./dashboard/Horizon_Bed_Demand_Dashboards.pdf)**
 
 ## Open the report
 
